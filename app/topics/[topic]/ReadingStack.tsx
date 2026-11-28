@@ -41,7 +41,9 @@ export default function ReadingStack({
       turning.current = false;
       gesture.current = null;
       front.current?.style.removeProperty("--drag-x");
+      front.current?.style.removeProperty("--drag-rotate");
       front.current?.removeAttribute("data-dragging");
+      front.current?.removeAttribute("data-exiting");
       region.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }, [articleId, currentHref]);
@@ -58,13 +60,15 @@ export default function ReadingStack({
     gesture.current = null;
     front.current?.removeAttribute("data-dragging");
     front.current?.style.removeProperty("--drag-x");
+    front.current?.style.removeProperty("--drag-rotate");
+    front.current?.removeAttribute("data-exiting");
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     resetDrag();
     if (!event.isPrimary) return;
     // Mouse users can select text normally and use the arrow controls.
-    if (event.pointerType === "mouse" || pending || turning.current || !nextHref) return;
+    if (event.pointerType === "mouse" || pending || turning.current || (!nextHref && !previousHref)) return;
     if ((event.target as Element).closest("a, button, input, textarea, select, summary, [contenteditable]")) return;
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
   }
@@ -80,19 +84,34 @@ export default function ReadingStack({
       event.currentTarget.setPointerCapture(event.pointerId);
       front.current?.setAttribute("data-dragging", "true");
     }
-    front.current?.style.setProperty("--drag-x", `${Math.max(-48, Math.min(48, dx * 0.35))}px`);
+    const distance = Math.max(-event.currentTarget.clientWidth, Math.min(event.currentTarget.clientWidth, dx));
+    front.current?.style.setProperty("--drag-x", `${distance}px`);
+    front.current?.style.setProperty("--drag-rotate", `${Math.max(-8, Math.min(8, distance * 0.025))}deg`);
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
     const start = gesture.current;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x, dy = event.clientY - start.y;
-    const threshold = Math.min(80, event.currentTarget.clientWidth * 0.2);
+    const threshold = Math.min(65, event.currentTarget.clientWidth * 0.16);
     const shouldTurn = start.horizontal && Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy) * 1.3;
     if (start.horizontal) suppressClickUntil.current = event.timeStamp + 400;
     resetDrag();
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    if (shouldTurn) turn(dx < 0 ? 1 : -1);
+    if (shouldTurn) {
+      const step = dx < 0 ? 1 : -1;
+      const href = step > 0 ? nextHref : previousHref;
+      if (href) {
+        const card = front.current;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (card && !reducedMotion) {
+          card.style.setProperty("--drag-x", `${step > 0 ? -110 : 110}vw`);
+          card.style.setProperty("--drag-rotate", `${step > 0 ? -7 : 7}deg`);
+          card.setAttribute("data-exiting", "true");
+        }
+        turn(step);
+      }
+    }
   }
 
   function control(step: number, href: string | null) {

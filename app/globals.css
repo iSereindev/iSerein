@@ -1420,3 +1420,41 @@ h3 {
     font-size: clamp(2rem, 7vw, 2.8rem);
   }
 }
+
+/* iSEREIN — mobile card swiping */
+@media (max-width: 639px) {
+  .iserein-stack-stage {
+    margin-top: 56px;
+  }
+
+  .iserein-stack-under.is-far {
+    transform: translate(-12px, -39px) rotate(-2deg) scale(0.94);
+  }
+
+  .iserein-stack-under.is-near {
+    transform: translate(10px, -20px) rotate(1.5deg) scale(0.975);
+  }
+
+  .iserein-stack-front {
+    transform: translateX(var(--drag-x, 0px))
+               rotate(var(--drag-rotate, 0deg));
+    transition: transform 180ms ease-out;
+    will-change: transform;
+  }
+
+  .iserein-stack-front[data-dragging="true"] {
+    transition: none;
+  }
+
+  .iserein-stack-front[data-exiting="true"] {
+    transition: transform 200ms ease-in;
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .iserein-stack-front,
+  .iserein-stack-front[data-exiting="true"] {
+    transition: none;
+    transform: none;
+  }
+}
