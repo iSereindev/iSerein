@@ -1398,3 +1398,25 @@ h3 {
   margin-top: auto;
   padding-top: 85px;
 }
+
+/* iSEREIN — refined homepage headline */
+.iserein-home-hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 3.6vw, 3.8rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.iserein-home-hero h1 span {
+  display: block;
+  margin-top: 0.12em;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .iserein-home-hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+  }
+}
