@@ -16,5 +16,5 @@ export function readingMatchesMood(article: ReadingSummary, mood: Mood): boolean
 }
 export function moodSuggestions(articles: ReadingSummary[], mood: Mood, read: readonly number[]) {
   const matching = articles.filter(article => readingMatchesMood(article, mood));
-  return matching.sort((a, b) => Number(read.includes(a.id)) - Number(read.includes(b.id)) || b.published_date.localeCompare(a.published_date) || b.id - a.id).slice(0, 3);
+  return matching.sort((a, b) => Number(read.includes(a.id)) - Number(read.includes(b.id)) || b.published_date.localeCompare(a.published_date) || b.id - a.id).slice(0, 5);
 }
