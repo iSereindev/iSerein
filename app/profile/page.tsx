@@ -7,6 +7,7 @@ import { getTopicTheme } from "@/lib/reading-theme";
 import { useEffect, useState } from "react";
 import SaveButton from "../reading/[id]/SaveButton";
 import SaveBookButton from "../explore/SaveBookButton";
+import SavedQuotes from "./SavedQuotes";
 
 type Article = {
   id: number;
@@ -183,7 +184,7 @@ function useSavedCollection<T extends CollectionItem>(
 }
 
 export default function ProfilePage() {
-  const [selected, setSelected] = useState<"readings" | "books">(
+  const [selected, setSelected] = useState<"readings" | "books" | "quotes">(
     "readings"
   );
 
@@ -298,6 +299,15 @@ export default function ProfilePage() {
                 ? ` (${books.count})`
                 : ""}
             </button>
+
+            <button
+              type="button"
+              aria-pressed={selected === "quotes"}
+              onClick={() => setSelected("quotes")}
+              className={tabClass(selected === "quotes")}
+            >
+              Saved quotes
+            </button>
           </div>
 
           <h2
@@ -306,7 +316,9 @@ export default function ProfilePage() {
           >
             {selected === "readings"
               ? "Your saved readings"
-              : "Your saved books"}
+              : selected === "books"
+                ? "Your saved books"
+                : "Your saved quotes"}
           </h2>
 
           {selected === "books" && (
@@ -316,6 +328,9 @@ export default function ProfilePage() {
             </p>
           )}
 
+          {selected === "quotes" ? (
+            <SavedQuotes />
+          ) : (
           <div aria-busy={collection.loading}>
             {collection.loading ? (
               <p role="status" className="py-10 text-[#75665C]">
@@ -534,6 +549,7 @@ export default function ProfilePage() {
               </>
             )}
           </div>
+          )}
         </div>
       </section>
 

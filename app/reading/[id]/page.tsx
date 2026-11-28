@@ -14,6 +14,7 @@ import SaveButton from "./SaveButton";
 import ShareButton from "./ShareButton";
 import PageTurnLink from "./PageTurnLink";
 import ReadingContent from "./ReadingContent";
+import QuoteSelector from "@/app/QuoteSelector";
 import ArticleFeedback from "./ArticleFeedback";
 
 export const dynamic = "force-dynamic";
@@ -160,7 +161,9 @@ export default async function ReadingPage({
 
             {/* Article */}
             <section className="iserein-reading-copy mx-auto mt-20 max-w-2xl md:mt-28">
-              <ReadingContent content={content} />
+              <QuoteSelector articleId={article.id} articleTitle={article.title}>
+                <ReadingContent content={content} />
+              </QuoteSelector>
             </section>
 
             <ArticleFeedback key={article.id} articleId={article.id} />

@@ -22,6 +22,7 @@ import SaveButton from "@/app/reading/[id]/SaveButton";
 import ShareButton from "@/app/reading/[id]/ShareButton";
 import ArticleFeedback from "@/app/reading/[id]/ArticleFeedback";
 import ReadingStack from "./ReadingStack";
+import QuoteSelector from "@/app/QuoteSelector";
 
 export const dynamic = "force-dynamic";
 
@@ -117,7 +118,9 @@ export default async function TopicPage({ params, searchParams }: {
                   <ShareButton key={`share-${article.id}`} title={article.title} url={`${SITE_URL}/reading/${article.id}`} />
                 </div>
                 <section className="iserein-reading-copy iserein-stack-copy" aria-label="Reading text">
-                  <ReadingContent content={article.content || ""} />
+                  <QuoteSelector articleId={article.id} articleTitle={article.title}>
+                    <ReadingContent content={article.content || ""} />
+                  </QuoteSelector>
                 </section>
                 <ArticleFeedback key={article.id} articleId={article.id} />
                 <Discussion key={article.id} articleId={article.id} />
