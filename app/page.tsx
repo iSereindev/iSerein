@@ -49,13 +49,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
           <p className="iserein-home-eyebrow">Less noise. More perspective.</p>
 
           <h1 id="home-heading">
-            Something worth reading.
-            <span>Every day.</span>
+            A thought worth reading.
+            <span>A moment worth keeping.</span>
           </h1>
 
           <p className="iserein-home-description">
-            A few quiet minutes. One meaningful page.
-            A little space to understand yourself and the life you&apos;re living.
+            A few quiet minutes with words that stay with you beyond the page.
           </p>
 
           <div className="iserein-home-actions">
