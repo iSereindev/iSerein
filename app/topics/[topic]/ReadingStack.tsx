@@ -13,13 +13,19 @@ type ReadingStackProps = {
   previousHref: string | null;
   nextHref: string | null;
   underneath: number;
+  nextPreview: {
+    title: string;
+    subtitle: string | null;
+    content: string;
+    readingTime: number | null;
+  } | null;
   children: ReactNode;
 };
 
 type Gesture = { id: number; x: number; y: number; horizontal: boolean };
 
 export default function ReadingStack({
-  articleId, title, topic, currentHref, previousHref, nextHref, underneath, children,
+  articleId, title, topic, currentHref, previousHref, nextHref, underneath, nextPreview, children,
 }: ReadingStackProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -168,7 +174,25 @@ export default function ReadingStack({
         }}
       >
         {underneath > 1 && <div aria-hidden="true" className="iserein-stack-under is-far" />}
-        {underneath > 0 && <div aria-hidden="true" className="iserein-stack-under is-near" />}
+        {underneath > 0 && (
+          <div aria-hidden="true" className="iserein-stack-under is-near">
+            {nextPreview && (
+              <div className="iserein-stack-preview">
+                <div className="iserein-stack-meta">
+                  <span>{topic}</span>
+                  {nextPreview.readingTime && <span>{nextPreview.readingTime} min</span>}
+                </div>
+                <h2 className="iserein-stack-title">{nextPreview.title}</h2>
+                {nextPreview.subtitle && (
+                  <p className="iserein-stack-subtitle">{nextPreview.subtitle}</p>
+                )}
+                <p className="iserein-stack-preview-text">
+                  {nextPreview.content.replace(/<[^>]*>/g, "").slice(0, 320)}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
         <div ref={front} id="topic-reading-card" className="iserein-stack-front" aria-busy={pending}>
           <div key={articleId} className="iserein-stack-paper">{children}</div>
         </div>

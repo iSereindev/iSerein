@@ -1458,3 +1458,34 @@ h3 {
     transform: none;
   }
 }
+
+/* iSEREIN — real article beneath swipe card */
+.iserein-stack-under.is-near {
+  overflow: hidden;
+}
+
+.iserein-stack-preview {
+  padding: 26px 22px;
+  text-align: left;
+}
+
+.iserein-stack-preview .iserein-stack-title {
+  margin-top: 30px;
+}
+
+.iserein-stack-preview-text {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+@media (min-width: 640px) {
+  .iserein-stack-preview {
+    padding: 44px 56px;
+  }
+}

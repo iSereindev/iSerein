@@ -49,6 +49,11 @@ export default async function TopicPage({ params, searchParams }: {
   const selected = (reading || page) && ids[position] ? await getPublishedArticle(String(ids[position]), today) : null;
   // Never display a reading that moved to another topic while the index was cached.
   const article = selected?.topic === topic ? selected : null;
+  const nextPosition = ids.length > 1 ? (position + 1) % ids.length : null;
+  const nextSelected = article && nextPosition !== null
+    ? await getPublishedArticle(String(ids[nextPosition]), today)
+    : null;
+  const nextArticle = nextSelected?.topic === topic ? nextSelected : null;
   const href = (index: number) => isShuffled ? topicReadingHref(topic, ids[index], seed) : `/topics/${topic}?reading=${ids[index]}#topic-reading`;
 
   return (
@@ -88,6 +93,12 @@ export default async function TopicPage({ params, searchParams }: {
               previousHref={ids.length > 1 ? href((position - 1 + ids.length) % ids.length) : null}
               nextHref={ids.length > 1 ? href((position + 1) % ids.length) : null}
               underneath={Math.min(2, ids.length - 1)}
+              nextPreview={nextArticle ? {
+                title: nextArticle.title,
+                subtitle: nextArticle.subtitle,
+                content: nextArticle.content,
+                readingTime: nextArticle.reading_time,
+              } : null}
             >
               <article className="iserein-stack-article" aria-labelledby={`reading-title-${article.id}`}>
                 <div className="iserein-stack-meta">
