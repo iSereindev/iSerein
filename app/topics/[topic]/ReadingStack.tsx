@@ -1,5 +1,7 @@
 "use client";
 
+import ReadingProgress from "@/app/ReadingProgress";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -115,7 +117,11 @@ export default function ReadingStack({
           card.style.setProperty("--drag-rotate", `${step > 0 ? -7 : 7}deg`);
           card.setAttribute("data-exiting", "true");
         }
-        turn(step);
+        if (card && !reducedMotion) {
+          window.setTimeout(() => turn(step), 200);
+        } else {
+          turn(step);
+        }
       }
     }
   }
@@ -156,6 +162,7 @@ export default function ReadingStack({
         }
       }}
     >
+      <ReadingProgress />
       <div className="iserein-stack-toolbar" aria-label="Reading controls">
         {control(-1, previousHref)}
         <p className="iserein-stack-hint">{pending ? "Opening reading…" : nextHref ? "Swipe left or right" : "A page for you"}</p>

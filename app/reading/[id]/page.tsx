@@ -1,3 +1,4 @@
+import ReadingProgress from "@/app/ReadingProgress";
 import Discussion from "@/app/community/Discussion";
 import ReadingEnding from "@/app/ReadingEnding";
 import type { Metadata } from "next";
@@ -52,6 +53,7 @@ export default async function ReadingPage({
 
   return (
     <main className="min-h-screen bg-[#FFF9F0] text-[#33241D]">
+      <ReadingProgress />
       {/* Top navigation */}
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-10 md:py-8">
         <Link
